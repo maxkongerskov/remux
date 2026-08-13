@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+tmp/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icon-src.png
+Remux.app/
+*.app

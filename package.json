@@ -1,0 +1,13 @@
+{
+  "name": "remux",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Change the container. Keep the bits. Stream-copy remuxer for video and audio.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/remux.test.js",
+    "app": "cargo tauri dev --config src-tauri/tauri.conf.json",
+    "app:build": "cd src-tauri && cargo tauri build --bundles app,dmg"
+  }
+}

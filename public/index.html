@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remux — new container, same bits</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,460;1,6..72,520&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="traffic-drag" data-tauri-drag-region></div>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="8" y="4" width="24" height="32" rx="8" />
+          <rect x="13" y="9" width="14" height="22" rx="5" class="mark-cut" />
+          <circle cx="20" cy="20" r="3.4" />
+        </svg>
+        <div>
+          <h1>Remux</h1>
+          <p class="tag">New container. Same bits.</p>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span id="ffmpeg-pill" class="pill warn">Looking for FFmpeg…</span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="queue" aria-label="Source files">
+        <div class="section-head">
+          <h2>Sources</h2>
+          <div class="row-actions">
+            <button type="button" class="ghost" id="btn-add">Add files</button>
+            <button type="button" class="ghost" id="btn-path">Add path</button>
+            <button type="button" class="ghost" id="btn-clear" hidden>Clear</button>
+          </div>
+        </div>
+
+        <div id="empty" class="empty">
+          <div class="empty-can">
+            <span></span><span></span><span></span>
+          </div>
+          <h3>Drop the reel. Keep the picture.</h3>
+          <p>Remux changes only the wrapper — MP4, MKV, WAV, FLAC, and the rest. Video and audio are stream-copied. Nothing is re-encoded.</p>
+          <div class="empty-actions">
+            <button type="button" class="primary" id="btn-add-main">Add files</button>
+            <button type="button" class="ghost" id="btn-path-main">Paste a path</button>
+          </div>
+          <p class="hint" id="drop-hint">Browsers hide drag-and-drop paths, so files are chosen through Finder. Large movies stay on disk.</p>
+        </div>
+
+        <ul id="file-list" class="file-list" hidden></ul>
+      </section>
+
+      <section class="dest" aria-label="Destination">
+        <div class="dest-main">
+          <div class="picked">
+            <div>
+              <div class="kicker">Write as</div>
+              <div class="picked-row">
+                <span id="picked-name" class="picked-name">Matroska</span>
+                <span id="picked-ext" class="picked-ext">.mkv</span>
+              </div>
+              <p id="picked-blurb" class="picked-blurb">Holds almost anything</p>
+            </div>
+            <span id="compat-summary" class="muted"></span>
+          </div>
+
+          <div class="kind-tabs" role="tablist">
+            <button type="button" class="tab on" id="tab-video" data-kind="video">Video</button>
+            <button type="button" class="tab" id="tab-audio" data-kind="audio">Audio</button>
+          </div>
+          <div id="fmt-grid" class="fmt-grid" role="listbox" aria-label="Containers"></div>
+
+          <div class="options">
+            <label class="opt">
+              <input type="checkbox" id="opt-adapt" checked />
+              <span>Adapt text subtitles</span>
+            </label>
+            <label class="opt">
+              <input type="checkbox" id="opt-overwrite" />
+              <span>Overwrite existing</span>
+            </label>
+            <div class="out-row">
+              <div id="out-label" class="out-label">Next to each original</div>
+              <div class="row-actions">
+                <button type="button" class="ghost" id="btn-out">Folder</button>
+                <button type="button" class="ghost" id="btn-out-reset" hidden>Original</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="job-preview" class="preview" hidden></div>
+        </div>
+
+        <div class="run-dock">
+          <div class="run-bar">
+            <button type="button" class="primary xl" id="btn-run" disabled>Remux</button>
+            <button type="button" class="ghost" id="btn-cancel" hidden>Cancel</button>
+          </div>
+          <p id="run-note" class="hint"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="path-dialog" class="dialog">
+    <form method="dialog" id="path-form">
+      <h3>Add a file path</h3>
+      <p>Paste an absolute path. One file per line if you have several.</p>
+      <textarea id="path-input" rows="5" placeholder="/Users/you/Movies/clip.mkv"></textarea>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="ghost">Cancel</button>
+        <button type="submit" value="add" class="primary">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
